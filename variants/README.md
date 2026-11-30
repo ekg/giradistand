@@ -19,6 +19,14 @@ renders, calculations, BOM and cost model. Nothing here is built or quoted.
 | racking drift at 100 N | 0.65 mm | 0.17 mm (pinned: 0.69) |
 | unrestrained tip force (loaded / no records) | 115 / 73 N | ~100 / ~60 N |
 
+**A fourth is the modular "ziggurat"** — `zig_steel/`: three course modules
+(deck + two plates each) that bolt apart and go back together in a different
+order, decks stepping 606 / 576 / 546, union bay 576 × 365, turntable at **800.8**
+(+60 mm). 7 part numbers, 20 bends, ≈$633. A one-piece box module is not
+manufacturable above ~196 mm at this width (762 mm flat-part limit), which is why
+the "blocks" are decks plus plates — see that folder's README for the full
+constraint analysis.
+
 **A third option keeps both orientations open** — `dual_steel/`:
 
 | | **C — steel, dual-mode bay** |
