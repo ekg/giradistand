@@ -92,6 +92,10 @@ Height chain: 32 (glides) + 400 (record course) + 1.88 + 365 (speaker course,
   course plates are loaded **in plane** as shear panels), tip force 115 N loaded /
   73 N with the records out. Section 4 of that report is the constraint table
   (C1–C3, M4–M5) above, in the same words the design was driven by.
+* `out/drawings/S1_GA-01Z_assembly.png` + `.pdf` — the A2 assembly sheet: front and
+  side elevations (near plates removed), plan, the 610 / 576 / 546 dimension chain
+  and the ziggurat notes. **Generated from the same geometry as the DXF/STEP**, so
+  the sheet and the files cannot drift.
 * `out/renders/` — 14 views, including both speaker arrangements.
 * `out/bom.csv`, `out/cost_model.md` — 7 part numbers, 10 pieces, 20 bends,
   1.92 m² of sheet, **$633 estimate** ($345 of it fabrication).
@@ -99,11 +103,10 @@ Height chain: 32 (glides) + 400 (record course) + 1.88 + 365 (speaker course,
 ## What is not verified
 
 No build, no supplier quote, no independent review of this variant, no acoustic
-test, and **no drawing sheet** — the dimensioned sheets for the parent design and
-the other variants are in the sibling folders, and this variant's own A2 sheet is
-the outstanding deliverable (the DXF/STEP exports and the render set are
-complete; only the formatted drawing is missing). The two documented
-configurations are: (A) records / speakers / turntable as built, and (B) swap the
+test. The **second configuration (swap the record and speaker courses) is
+documented but never modelled or interference-checked** — rule M4 says it is
+permissible (606 ≥ 576) but that is reasoning, not a CAD check. The two
+documented configurations are: (A) records / speakers / turntable as built, and (B) swap the
 record and speaker courses — the browse-first layout, crate at hip height, which
 M4 permits because 606 ≥ 576.
 
