@@ -56,3 +56,11 @@ considered and rejected: it would need two extra parts and two more joint sets, 
 put a second panel interface under the speaker load, and it would make the bay look like a
 cabinet with a hole in it in both configurations. Sizing the bay for the union costs
 nothing in parts and keeps one continuous shelf.
+
+## Assembly order correction (independent review)
+
+The base tray's skirt forms a pocket around its six button heads, so those heads
+cannot be reached with a hex key once the stand is upright. Assemble the base
+tray stage **inverted** (slab top edges on the floor, tray lowered on, bolts
+fitted from above) and turn the assembly over afterwards — see the corrected
+step 3 in `../../../docs/05_assembly_instructions.md`.

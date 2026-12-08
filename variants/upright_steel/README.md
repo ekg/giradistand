@@ -6,6 +6,13 @@ Revision U0.9 — provisional, dimensionally checked, not built, not quoted.**
 Same construction, process and joint as the parent steel design (`../../README.md`);
 only the equipment envelopes and the vertical stack differ.
 
+> **Second independent review — status downgraded.** A review of the four variants
+> found defects that this README previously overclaimed through, including an
+> unbuildable base-tray fastener stage (now fixed by assembly order) and an unbraced
+> tall speaker bay that exceeds the racking criterion (open). See
+> `../../VARIANT_REVIEW_LOG.md` and `../../COVERAGE.md`; the numbers live in
+> `out/calc_report.md` and `out/cad_checks.md`, not here.
+
 ## Why this variant exists
 
 Laying the Powered Partners down forces the stand to 570 mm because the pair is 534 mm

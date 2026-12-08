@@ -14,7 +14,7 @@ manufacturable way to get the same modularity -- and it is stiffer: an angle-fre
 flat plate is weak out of plane, but the COURSE PLATES are short, and the decks
 are continuous diaphragms, which is what the racking check now relies on.
 
-Bays: the speaker bay is the UNION of both speaker orientations (566 W x 365 H,
+Bays: the speaker bay is the UNION of both speaker orientations (576 W x 365 H,
 which takes the pair upright *or* lying down), the deck widths step in by 20 mm
 per side going up (the ziggurat), and the stack is 60 mm taller than the
 dual-mode design.
@@ -78,8 +78,8 @@ PAINT_CLR = 0.30
 # deck widths (interior) step in by 2 x STEP per side going up -- the ziggurat
 STEP = 15.0
 W_BASE = 606.0
-W_MID = W_BASE - 2 * STEP            # 566 -- the union speaker bay
-W_TOP = W_MID - 2 * STEP             # 526 -- turntable platform
+W_MID = W_BASE - 2 * STEP            # 576 -- the union speaker bay
+W_TOP = W_MID - 2 * STEP             # 546 -- turntable platform
 
 # course clear heights
 H_REC = 400.0            # record level (crate 358.8 + margin)
@@ -98,8 +98,10 @@ WID = {"A_BASE": W_BASE, "B_MID": W_MID, "C_TOP": W_TOP}
 
 INTERIOR_W = W_MID                     # the bay the equipment sees
 TRAY_W = INTERIOR_W
-SPK_X_L = SPK_W / 2 + 6.0 + (INTERIOR_W - 2 * SPK_W - 12.0) / 2
-SPK_X_U = SPK_WB / 2 + 6.0 + (INTERIOR_W - 2 * SPK_WB - 12.0) / 2
+SPK_GAP_L = INTERIOR_W - 2 * SPK_W - 2 * 6.0     # clearance between cabinets
+SPK_GAP_U = INTERIOR_W - 2 * SPK_WB - 2 * 6.0
+SPK_X_L = SPK_W / 2 + SPK_GAP_L / 2
+SPK_X_U = SPK_WB / 2 + SPK_GAP_U / 2
 SPK_Y_FRONT = D_OVER / 2 - 12.0
 
 # ---------------------------------------------------------------------------

@@ -6,6 +6,13 @@ Revision D0.9 — provisional, dimensionally checked, not built, not quoted.**
 You asked whether a stand that still has room to lay the speakers down could work.
 It can — and the honest answer is that it costs width, not money.
 
+> **Second independent review — status downgraded.** A review of the four variants
+> found defects that this README previously overclaimed through, including an
+> unbuildable base-tray fastener stage (now fixed by assembly order) and an unbraced
+> tall speaker bay that exceeds the racking criterion (open). See
+> `../../VARIANT_REVIEW_LOG.md` and `../../COVERAGE.md`; the numbers live in
+> `out/calc_report.md` and `out/cad_checks.md`, not here.
+
 ## The geometry that decides it
 
 | arrangement | pair envelope | bay needed |

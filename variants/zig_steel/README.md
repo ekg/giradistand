@@ -8,6 +8,13 @@ Three asks, one design: the **union speaker bay**, **60 mm taller** than the
 dual-mode variant, and a **modular stack of courses** that comes apart and goes
 back together in a different order.
 
+> **Second independent review — status downgraded.** A review of the four variants
+> found defects that this README previously overclaimed through, including an
+> unbuildable base-tray fastener stage (now fixed by assembly order) and an unbraced
+> tall speaker bay that exceeds the racking criterion (open). See
+> `../../VARIANT_REVIEW_LOG.md` and `../../COVERAGE.md`; the numbers live in
+> `out/calc_report.md` and `out/cad_checks.md`, not here.
+
 ## What "ziggurat blocks" turned into, and why
 
 The brief's own constraints decided the architecture. Three of them collide with

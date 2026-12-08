@@ -52,8 +52,7 @@ def make_deck(width, z_top, foot_holes=False, strap_hole=False,
     if foot_bolt_out is not None:
         for sgn in (1, -1):
             for y in (-120.0, 120.0):
-                xb = P.INTERIOR_W / 2 + 5.0 if foot_bolt_out else \
-                    P.INTERIOR_W / 2 - 15.0
+                xb = P.INTERIOR_W / 2 - 10.0
                 body = S.hole_through(body, sgn * xb, y, z_top - T / 2,
                                       P.BOLT["clearance"], axis="Z", depth=3 * T)
     if up:
@@ -84,10 +83,16 @@ def make_course_plate(z0, z1, bay_w, sign=1, foot=20.0, lip=0.0, foot_out=True,
     x_out = sign * (bay_w / 2.0 + T)
     body = cq.Solid.makeBox(T, P.D_OVER, H,
                             cq.Vector(min(x_out, x_in), -P.D_OVER / 2, z0))
-    x_f0 = x_out if foot_out else x_in
-    foot_s = cq.Solid.makeBox(foot, P.D_OVER, T,
-                              cq.Vector(min(x_f0, x_f0 + sign * foot),
-                                        -P.D_OVER / 2, z0))
+    if foot_out:
+        x_f0 = x_out
+        foot_s = cq.Solid.makeBox(foot, P.D_OVER, T,
+                                  cq.Vector(min(x_f0, x_f0 + sign * foot),
+                                            -P.D_OVER / 2, z0))
+    else:
+        # inward: from the plate's inner face towards the bay centre
+        foot_s = cq.Solid.makeBox(foot, P.D_OVER, T,
+                                  cq.Vector(min(x_in - sign * foot, x_in),
+                                            -P.D_OVER / 2, z0))
     body = body.fuse(foot_s).clean()
     if lip > 0:
         lip_s = cq.Solid.makeBox(lip, P.D_OVER, T,
@@ -106,6 +111,11 @@ def make_course_plate(z0, z1, bay_w, sign=1, foot=20.0, lip=0.0, foot_out=True,
         for y in P.PLATE_BOLT_Y:
             body = S.hole_through(body, sign * lx, y, z1 - T / 2,
                                   P.BOLT["clearance"], axis="Z", depth=3 * T)
+    # holes for the rear-panel bolts (2 per course, through the plate face)
+    ypanel = -P.D_OVER / 2 + P.T + P.PANEL_CLEAR_Y + 10.0
+    for z in (z0 + 2 * T + 90.0, z1 - 2 * T - 90.0):
+        body = S.hole_through(body, sign * (bay_w / 2 + T / 2), ypanel, z,
+                              P.BOLT["clearance"], axis="X")
     # holes through the foot, into the deck below
     for y in (-120.0, 120.0):
         xb = (x_out + sign * 5.0) if foot_out else (x_in - sign * foot / 2)
@@ -115,30 +125,41 @@ def make_course_plate(z0, z1, bay_w, sign=1, foot=20.0, lip=0.0, foot_out=True,
 
 
 def make_rear_panel(z0, z1, w, sign_ignore=1):
-    """Flat diaphragm between the two course plates, lapped on their inner faces."""
+    """Rear diaphragm: a C-channel with forward flanges, bolted to both plates.
+
+    The flat plate version could not be bolted at all (a bolt through the side
+    plate would have entered the panel's 1.88 mm edge); the 20 mm forward
+    flanges give it a face to clamp, exactly as in the parent design.
+    """
     h = (z1 - z0) - 2 * T
-    wpanel = w - 2 * T - 2 * P.PAINT_CLR
-    body = cq.Solid.makeBox(wpanel, T, h, cq.Vector(-wpanel / 2,
-                                                    -P.D_OVER / 2 + T + P.PANEL_CLEAR_Y,
-                                                    z0 + T))
+    wpanel = w - 2 * P.PAINT_CLR
+    y0 = -P.D_OVER / 2 + T + P.PANEL_CLEAR_Y
+    web = cq.Solid.makeBox(wpanel, T, h, cq.Vector(-wpanel / 2, y0, z0 + T))
+    body = web
     for sgn in (1, -1):
-        for z in (z0 + T + 90.0, z1 - T - 90.0):
-            body = S.hole_through(body, sgn * (wpanel / 2 - 12.0), 0, z,
-                                  P.BOLT["clearance"], axis="X")
+        fl = cq.Solid.makeBox(T, 20.0, h,
+                              cq.Vector(sgn * wpanel / 2 - (T if sgn > 0 else 0),
+                                        y0, z0 + T))
+        body = body.fuse(fl).clean()
+    for sgn in (1, -1):
+        for z in (z0 + 2 * T + 90.0, z1 - 2 * T - 90.0):
+            body = S.hole_through(body, sgn * (wpanel / 2 - T / 2),
+                                  y0 + 10.0, z, P.BOLT["clearance"], axis="X")
     return body.clean()
 
 
-def make_bolt_h(x_sign, y, z, x_face):
-    """Horizontal bolt: head inboard, nut outside the course plate."""
+def make_bolt_h(x_sign, y, z, x_face, nut_face=None):
+    """Horizontal bolt: head inboard bearing on x_face, nut outside bearing on
+    nut_face (defaults to x_face + 2T, i.e. a plate lapping the flange)."""
     d = P.BOLT
+    nf = abs(nut_face) if nut_face is not None else abs(x_face) + 2 * T
     head = cq.Solid.makeCylinder(d["head_dia"] / 2, d["head_h"],
                                  cq.Vector(x_face - x_sign * d["head_h"], y, z),
                                  cq.Vector(x_sign, 0, 0))
-    shank = cq.Solid.makeCylinder(d["d"] / 2, d["length"],
+    shank = cq.Solid.makeCylinder(d["d"] / 2, (nf - abs(x_face)) + 8.0,
                                   cq.Vector(x_face - x_sign * d["head_h"], y, z),
                                   cq.Vector(x_sign, 0, 0))
-    nut = cq.Solid.makeCylinder(5.9, 5.0,
-                                cq.Vector(x_sign * (abs(x_face) + 2 * T), y, z),
+    nut = cq.Solid.makeCylinder(5.9, 5.0, cq.Vector(x_sign * nf, y, z),
                                 cq.Vector(x_sign, 0, 0))
     return head.fuse(shank).fuse(nut)
 
@@ -226,6 +247,11 @@ def make_speaker(sign=1):
     return sol.translate(cq.Vector(dx, dy, P.Z_MID + P.PAD["h"]))
 
 
+def _pad_x_limit():
+    """Largest |x| a pad centre may take without overlapping the course foot."""
+    return P.INTERIOR_W / 2.0 - 20.0 - P.PAD["dia"] / 2.0 - 2.0
+
+
 def pad_points(sign=1):
     legs = P.SPK["legs"]
     verts = [(0.0, 0.0), (legs[0], 0.0), (0.0, legs[1])]
@@ -245,7 +271,9 @@ def pad_points(sign=1):
         d = r / math.sin(math.radians(ang(i) / 2.0)) + 6.0
         dx, dy = cx - v[0], cy - v[1]
         ln = math.hypot(dx, dy)
-        out.append(_spk_map(sign, v[0] + d * dx / ln, v[1] + d * dy / ln))
+        px, py = _spk_map(sign, v[0] + d * dx / ln, v[1] + d * dy / ln)
+        lim = _pad_x_limit()
+        out.append((max(-lim, min(lim, px)), py))
     return out
 
 
@@ -272,8 +300,10 @@ def make_speaker_lying(sign=1):
 def pad_points_lying(sign=1):
     W, Dd = P.SPK_W, P.SPK_D
     yc = P.SPK_Y_FRONT - Dd / 2
-    return [(sign * P.SPK_X_L + sx * (W / 2 - 30), yc + sy * (Dd / 2 - 30))
-            for sx in (1, -1) for sy in (1, -1)]
+    lim = _pad_x_limit()
+    pts = [(sign * P.SPK_X_L + sx * (W / 2 - 30), yc + sy * (Dd / 2 - 30))
+           for sx in (1, -1) for sy in (1, -1)]
+    return [(max(-lim, min(lim, x)), y) for (x, y) in pts]
 
 
 def make_pads_lying(sign=1):
@@ -306,7 +336,7 @@ def build():
     parts["D1C"] = dict(name="DECK 526", qty=1, solids=[dC])
     # course 1: bay = the union speaker width; foot outward onto the wider base
     # deck; the middle deck (same width) laps the plates from outside
-    k1 = [make_course_plate(P.Z_BASE, P.Z_MID - T, P.INTERIOR_W, s, foot=30.0,
+    k1 = [make_course_plate(P.Z_BASE, P.Z_MID - T, P.INTERIOR_W, s, foot=20.0,
                             foot_out=False, has_lip=False) for s in (1, -1)]
     # course 2: bay = same width; foot inward (the deck below is flush); top lip
     # supports the narrower turntable deck
@@ -323,17 +353,35 @@ def build():
 
 
 def bolt_list():
-    """[(kind, sign, y, z, x_face)] -- 3 deck bolts per plate + 2 foot bolts per plate."""
+    """Every bolt, derived from the joints that actually exist:
+
+    * 6 horizontal: the middle deck's end flanges lap the K1 plates (3 per side)
+    * 8 vertical foot bolts: K1 stands on D1A, K2 stands on D1B (2 per side each)
+    * 6 vertical lip bolts: the top deck sits on the K2 lips (3 per side)
+    """
     out = []
-    for (z0, z1, foot_out) in ((P.Z_BASE, P.Z_MID - T, False),
-                               (P.Z_MID, P.Z_TOP - T, False)):
+    half = P.INTERIOR_W / 2
+    # horizontal deck-flange -> K1 plate (the mid deck laps the plates)
+    for sgn in (1, -1):
+        for y in P.PLATE_BOLT_Y:
+            out.append(("h", sgn, y, P.Z_MID - P.TRAY_SLOT_DROP, half - P.T))
+    # foot bolts, K1 on the base deck and K2 on the mid deck
+    for z0 in (P.Z_BASE, P.Z_MID):
         for sgn in (1, -1):
             for y in (-120.0, 120.0):
-                xb = P.INTERIOR_W / 2 - 15.0
-                out.append(("v", sgn, y, z0 + T, xb))
-            if not foot_out:
-                for y in P.PLATE_BOLT_Y:
-                    out.append(("v", sgn, y, P.Z_TOP, P.W_TOP / 2 - 10.0))
+                out.append(("v", sgn, y, z0 + P.T, half - 10.0))
+    # lip bolts, top deck down through the K2 lips
+    for sgn in (1, -1):
+        for y in P.PLATE_BOLT_Y:
+            out.append(("v", sgn, y, P.Z_TOP, P.W_TOP / 2 - 10.0))
+    # rear-panel bolts: 2 per side per course, through the plate into the panel
+    ypanel = -P.D_OVER / 2 + P.T + P.PANEL_CLEAR_Y + 10.0
+    wpanel = P.INTERIOR_W - 2 * P.PAINT_CLR
+    for (z0, z1) in ((P.Z_BASE, P.Z_MID - P.T), (P.Z_MID, P.Z_TOP - P.T)):
+        for sgn in (1, -1):
+            for z in (z0 + 2 * T + 90.0, z1 - 2 * T - 90.0):
+                out.append(("hp", sgn, ypanel, z, (wpanel / 2 - T,
+                                                   P.INTERIOR_W / 2 + T)))
     return out
 
 

@@ -61,8 +61,12 @@ def main():
     worst_s = worst_e = 0.0
     bolts = M.bolt_list()
     for (kind, sgn, y, z, xf) in bolts:
-        b = (M.make_bolt_h(sgn, y, z, sgn * xf) if kind == "h"
-             else M.make_bolt_v(sgn * xf, y, z))
+        if kind == "v":
+            b = M.make_bolt_v(sgn * xf, y, z)
+        elif isinstance(xf, tuple):
+            b = M.make_bolt_h(sgn, y, z, sgn * xf[0], sgn * xf[1])
+        else:
+            b = M.make_bolt_h(sgn, y, z, sgn * xf)
         for sp in struct:
             worst_s = max(worst_s, abs(vol_inter(b, sp)))
         for e in eqs:

@@ -49,3 +49,11 @@ same parts, just narrower). Only two things differ:
 3. **Height.** 741 mm puts the platter at 882. Confirm that suits how you actually cue
    records; it is 115 mm taller than the parent design.
 4. **Side stability.** The base is 414 mm wide instead of 524; fit the strap.
+
+## Assembly order correction (independent review)
+
+The base tray's skirt forms a pocket around its six button heads, so those heads
+cannot be reached with a hex key once the stand is upright. Assemble the base
+tray stage **inverted** (slab top edges on the floor, tray lowered on, bolts
+fitted from above) and turn the assembly over afterwards — see the corrected
+step 3 in `../../../docs/05_assembly_instructions.md`.

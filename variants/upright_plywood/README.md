@@ -6,6 +6,13 @@ estimated. Revision WU0.9 — provisional, dimensioned, checked, not built, not 
 Same joinery and process as `../../flatpack/`; the speakers stand up and the stand
 narrows accordingly.
 
+> **Second independent review — status downgraded.** A review of the four variants
+> found defects that this README previously overclaimed through, including an
+> unbuildable base-tray fastener stage (now fixed by assembly order) and an unbraced
+> tall speaker bay that exceeds the racking criterion (open). See
+> `../../VARIANT_REVIEW_LOG.md` and `../../COVERAGE.md`; the numbers live in
+> `out/calc_report.md` and `out/cad_checks.md`, not here.
+
 ## Why this variant exists
 
 Upright speakers (150 × 196 triangular plan, 270 high) make the pair 282 mm wide instead

@@ -40,7 +40,12 @@ tightened against the deck's top face in step 8). **Arrow/dot on the tray
 face must point to the front** (the front flange is 20 mm; the rear is 30 mm).
 Feet positions: 262 mm from the centre line left/right, 183 mm front/rear.
 
-**3. Base tray onto the slabs (6 min) — two hands, no helper needed.**
+**3. Base tray onto the slabs (6 min) — assemble this stage UPSIDE DOWN.**
+*Why:* the base tray's 20–30 mm skirt makes a pocket, and the button heads sit
+inside it. Upright, a hex key cannot reach them; inverted, the pocket opens toward
+you and every head is in plain view. The independent review caught this and the
+first version of these instructions had it wrong.
+Turn both slabs so their **top edges are on the floor** (or lay them flat), then:
 Stand both slabs on edge, outer faces out, 566.2 mm apart, on the floor. Lower P3
 between them so its two *end* flanges sit against the slabs' inner faces, lining up the 3 slots
 per side with the 3 lowest holes in each slab. Push one M5 screw per hole from
@@ -49,7 +54,9 @@ locknut on the **outside** face — finger-tight only. The tray will hang; that 
 Every nut in this kit is on the outside, deliberately: with the heads outboard, the base
 tray's own 20 mm skirt would have closed off the nuts entirely.
 
-**4. Turn the assembly upright (1 min).**
+**4. Fit the base tray's 6 bolts while it is still inverted**, then turn the whole
+assembly upright (1 min). Turning it over is the only time the stand is handled
+loosely, so do it on a rug with a second pair of hands if the slabs feel heavy.
 Two people is safer here if you are not comfortable lifting 10 kg while it is loose;
 one person can do it by rolling the assembly onto the base tray. Now it is a "U".
 

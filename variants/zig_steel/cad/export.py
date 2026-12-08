@@ -13,7 +13,7 @@ import model as M
 OUT = os.path.join(os.path.dirname(_here), "out")
 T = P.T
 BD = P.BEND = P.MATERIAL["bend_deduction_90"]
-SHORT = {"D1A": "D1A_DECK_606", "D1B": "D1B_DECK_566", "D1C": "D1C_DECK_526",
+SHORT = {"D1A": "D1A_DECK_606", "D1B": "D1B_DECK_576", "D1C": "D1C_DECK_546",
          "D2K1": "D2K1_COURSE_PLATE_400", "D2K2": "D2K2_COURSE_PLATE_365",
          "D3": "D3_REAR_PANEL", "D4": "D4_WALL_STRAP"}
 
@@ -43,8 +43,7 @@ def deck_flat(width, foot_holes=False, strap_hole=False, foot_bolts=None):
     if foot_bolts is not None:
         for sx in (1, -1):
             for y in (-120.0, 120.0):
-                xb = P.INTERIOR_W / 2 + 5.0 if foot_bolts else \
-                    P.INTERIOR_W / 2 - 15.0
+                xb = P.INTERIOR_W / 2 - 10.0
                 holes.append((wf / 2 + sx * xb, df / 2 + y, P.BOLT["clearance"]))
     if strap_hole:
         holes.append((wf / 2 + P.STRAP_HOLE["x"], df / 2 + P.STRAP_HOLE["y"],
