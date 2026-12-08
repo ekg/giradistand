@@ -32,7 +32,7 @@ quote; a leaner $430 configuration is described in `docs/07`).
 | build it | `docs/05_assembly_instructions.md` |
 | test it safely | `docs/06_inspection_and_test_plan.md` |
 | see the cost model | `out/cost_model.md`, `out/bom.csv` |
-| know what is *not* proven | `docs/12_validation_matrix.md` |
+| know what is *not* proven | `docs/12_validation_matrix.md`, and for all six packages including the variants: **`COVERAGE.md`** |
 
 ## 2. The five manufactured parts
 
