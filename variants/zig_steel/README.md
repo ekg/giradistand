@@ -97,16 +97,20 @@ Height chain: 32 (glides) + 400 (record course) + 1.88 + 365 (speaker course,
   and the ziggurat notes. **Generated from the same geometry as the DXF/STEP**, so
   the sheet and the files cannot drift.
 * `out/renders/` — 14 views, including both speaker arrangements.
+* `out/cad_checks_configs.md` — **both documented course orders checked with the same
+  ten parts**: `A` as built (record course below, speaker course above) and `B`
+  browse-first (swapped). Both pass with 0.000 mm³ part-to-part and equipment
+  interference, and every clearance positive in each order (crate 576 × 394 × 398
+  in B, speaker bay 606 × 365 in B). The overall height is identical in both
+  (365 + 400 = 400 + 365), so the turntable stays at 800.8 mm either way.
 * `out/bom.csv`, `out/cost_model.md` — 7 part numbers, 10 pieces, 20 bends,
   1.92 m² of sheet, **$633 estimate** ($345 of it fabrication).
 
 ## What is not verified
 
 No build, no supplier quote, no independent review of this variant, no acoustic
-test. The **second configuration (swap the record and speaker courses) is
-documented but never modelled or interference-checked** — rule M4 says it is
-permissible (606 ≥ 576) but that is reasoning, not a CAD check. The two
-documented configurations are: (A) records / speakers / turntable as built, and (B) swap the
+test. The two configurations are **both** CAD-checked (`out/cad_checks_configs.md`,
+cited above). They are: (A) records / speakers / turntable as built, and (B) swap the
 record and speaker courses — the browse-first layout, crate at hip height, which
 M4 permits because 606 ≥ 576.
 
